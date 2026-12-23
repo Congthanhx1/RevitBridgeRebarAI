@@ -20,15 +20,17 @@ from _chung import DU_AN, PLUGIN
 
 
 def doc_loi(thu_muc, loai):
-    ids = []
+    """Mỗi cặp nhóm (partition) lấy một ví dụ nặng nhất trước, rồi mới tới các cặp còn lại."""
+    ids, sau, gap = [], [], set()
     for ten, cot in (('va-cham.tsv', ('id_a', 'id_b')), ('ngoai-host.tsv', ('id',))):
         f = Path(thu_muc) / ten
         if not f.exists():
             continue
         for r in csv.DictReader(f.read_text(encoding='utf-8-sig').splitlines(), delimiter='\t'):
             if r.get('loai') == loai:
-                ids += [r[c] for c in cot if r.get(c)]
-    return list(dict.fromkeys(ids))
+                nhom = (ten,) + tuple(sorted((r.get('partition_a') or r.get('partition') or '', r.get('partition_b') or '')))
+                (sau if nhom in gap else ids).extend(r[c] for c in cot if r.get(c)); gap.add(nhom)
+    return list(dict.fromkeys(ids + sau))
 
 
 def main():
@@ -42,7 +44,7 @@ def main():
     if not a.rvt:
         ap.error('thiếu --rvt')
     if len(ids) > a.toi_da:
-        print(f'{len(ids)} id, chỉ chọn {a.toi_da} id đầu (nặng nhất trước).'); ids = ids[:a.toi_da]
+        print(f'{len(ids)} id, chỉ chọn {a.toi_da} id đầu (mỗi cặp nhóm một ví dụ trước).'); ids = ids[:a.toi_da]
     work = DU_AN / 'chon' / f'{datetime.now():%m%d-%H%M%S}'; work.mkdir(parents=True)
     for f in ('Entry.csproj', 'ReviewEntry.cs'):
         shutil.copy(PLUGIN / 'mau' / 'chon' / f, work / f)

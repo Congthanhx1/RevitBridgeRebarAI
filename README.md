@@ -4,6 +4,10 @@ Bộ skill và công cụ AI thiết kế cầu BTCT trên Revit 2027: đọc PD
 
 *AI skills for reinforced-concrete bridge design in Revit 2027: read rebar drawings from PDF, model rebar, lay out sheets, check and print. Works with Claude Code, Codex and Gemini CLI. Documentation is in Vietnamese.*
 
+[![Xem video giới thiệu](docs/gioi-thieu.gif)](docs/gioi-thieu.mp4)
+
+[Xem video giới thiệu (53 giây)](docs/gioi-thieu.mp4)
+
 ## Cài nhanh
 
 Cần Windows, Revit 2027, .NET SDK 10, Python 3.12+ (`python -m pip install pymupdf numpy`).
@@ -29,7 +33,7 @@ Chi tiết công cụ: [plugins/cau-revit/README.md](plugins/cau-revit/README.md
 
 ## Lưu ý
 
-Thử trên bản sao file Revit trước. In PDF, kiểm thép, chọn phần tử và chế độ chạy thử `--thu` chưa được kiểm trọn vẹn trong Revit thật. Kết quả phải được kỹ sư kiểm tra trước khi dùng.
+Thử trên bản sao file Revit trước. In PDF, kiểm thép, kiểm tờ, chọn phần tử và chế độ chạy thử `--thu` đã chạy được trên một mô hình cầu thật (Revit 2027, một máy); chưa thử trên máy khác hay khung tên khác. Kết quả phải được kỹ sư kiểm tra trước khi dùng.
 
 ## Giấy phép
 

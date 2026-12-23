@@ -290,7 +290,7 @@ var tf = bar.GetShapeDrivenAccessor().GetBarPositionTransform(i);
 1. Có `bang-thep.csv` (skill `doc-pdf-thep`). Lập `vi-tri-thep.md`: mỗi vị trí → host, mặt phẳng, toạ độ tim thanh (công thức từ lớp bảo vệ), bước, số lượng, nối chồng.
 2. Dựng từng nhóm Partition trong Transaction riêng (`"Cau - Dựng F3"`), có thể chạy lại: **xoá thép cũ cùng Partition + host trước khi dựng lại**.
 3. Kiểm sau dựng — **`python <plugin>/tools/kiem_thep.py --rvt <file.rvt> --tien-to T2- --csv bang-thep.csv`** (chỉ đọc, đừng viết code kiểm tay):
-   - va chạm thép–thép (PHẢI SỬA khi đâm > 1/4 đường kính; "chạm nhẹ" dịch tránh 2 mm là chấp nhận được, ghi lại; "nối chồng?" xem);
+   - va chạm thép–thép (PHẢI SỬA khi đâm > 1/4 đường kính và > 3 mm, báo gộp theo cặp nhóm; "chạm nhẹ" dịch tránh 2 mm là chấp nhận được, ghi lại; "nối chồng?" xem);
    - thép ra ngoài bê tông (ra không khí > 10 mm = PHẢI SỬA; vào khối khác = thép chờ), lớp bảo vệ (ước);
    - số thanh + kg theo Partition so CSV (lệch > 2% kg hoặc khác số thanh).
    Mã thoát 1 = còn mục phải sửa/lệch. Sửa xong chạy lại tới khi sạch hoặc đã ghi lý do giữ lại.

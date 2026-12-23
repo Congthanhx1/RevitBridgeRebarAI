@@ -114,8 +114,30 @@ subprocess.run(['powershell', '-NoProfile', '-Command',
                 'if($p){(New-Object -ComObject WScript.Shell).AppActivate($p.Id)|Out-Null}'], capture_output=True)
 print(f'Đã gửi {dll.name} cho Revit{" (CHẠY THỬ, sẽ hoàn tác)" if a.thu else ""}. Chờ tối đa {a.cho}s…')
 t0 = time.time()
+
+
+def danh_thuc():
+    """Idling chỉ phát khi cửa sổ Revit có thông điệp; Revit nằm yên có thể không nhận job. Gửi WM_NULL (vô hại) để nó chạy vòng lặp."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+        u = ctypes.windll.user32; pid = wintypes.DWORD()
+
+        @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        def f(h, _):
+            u.GetWindowThreadProcessId(wintypes.HWND(h), ctypes.byref(pid))
+            if pid.value == int(_rv[0][1]) and u.IsWindowVisible(wintypes.HWND(h)):
+                u.PostMessageW(wintypes.HWND(h), 0, 0, 0)
+            return True
+        u.EnumWindows(f, 0)
+    except Exception:
+        pass
+
+
 while time.time() - t0 < a.cho:
-    time.sleep(3)
+    if marker.exists():
+        danh_thuc()
+    time.sleep(1 if time.time() - t0 < 30 else 3)
     if logf.exists() and logf.stat().st_size > start:
         with logf.open(encoding='utf-8', errors='replace') as f:
             f.seek(start); new = f.read()

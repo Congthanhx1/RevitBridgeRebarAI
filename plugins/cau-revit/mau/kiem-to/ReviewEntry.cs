@@ -125,7 +125,9 @@ public class ReviewEntry
             {
                 var a = ds[i]; var b = ds[j];
                 double gx = Math.Min(a.X1, b.X1) - Math.Max(a.X0, b.X0), gy = Math.Min(a.Y1, b.Y1) - Math.Max(a.Y0, b.Y0);
-                if (gx > 0.3 && gy > 0.3)
+                // tên hình và dòng "(TỶ LỆ …)" ngay dưới: hộp TextNote có lề trong nên luôn lấn nhau một ít dù chữ không chạm
+                bool tenTyLe = a.Loai == "chu-to" && b.Loai == "chu-to" && (a.Chu.StartsWith("(TỶ LỆ") || b.Chu.StartsWith("(TỶ LỆ"));
+                if (gx > 0.3 && gy > (tenTyLe ? 0.4 * Math.Min(a.Y1 - a.Y0, b.Y1 - b.Y0) : 0.3))
                     chong.Add($"{(a.UocLuong || b.UocLuong ? "(ước) " : "")}{a.Loai} {a.Id} \"{Cat(a.Chu)}\" × {b.Loai} {b.Id} \"{Cat(b.Chu)}\" tại ({(Math.Max(a.X0, b.X0)):0},{(Math.Max(a.Y0, b.Y0)):0}) mm · {a.View}{(a.View != b.View ? " / " + b.View : "")}");
             }
 

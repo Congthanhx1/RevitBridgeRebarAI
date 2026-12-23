@@ -125,7 +125,7 @@ public class ReviewEntry
                         }
                         continue;
                     }
-                    string loai = ss && A.Part == B.Part ? "nối chồng?" : sau > 0.25 * 2 * Math.Min(A.Rk, B.Rk) ? "PHẢI SỬA" : "chạm nhẹ";
+                    string loai = ss && A.Part == B.Part ? "nối chồng?" : sau > Math.Max(3, 0.5 * Math.Min(A.Rk, B.Rk)) ? "PHẢI SỬA" : "chạm nhẹ";
                     var k2 = A.R.Id.Value < B.R.Id.Value ? (A.R.Id.Value, B.R.Id.Value) : (B.R.Id.Value, A.R.Id.Value);
                     var cu = cap.TryGetValue(k2, out var c) ? c : (0, 0.0, loai, p, A.Vt, B.Vt);
                     cap[k2] = (cu.Item1 + 1, Math.Max(cu.Item2, sau), cu.Item2 >= sau ? cu.Item3 : loai, cu.Item2 >= sau ? cu.Item4 : p, cu.Item2 >= sau ? cu.Item5 : A.Vt, cu.Item2 >= sau ? cu.Item6 : B.Vt);
@@ -135,7 +135,14 @@ public class ReviewEntry
             .Select(k => string.Format(IC, "{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6:F1}\t{7:F0},{8:F0},{9:F0}", k.Value.loai, k.Key.Item1, pt[k.Key.Item1], k.Key.Item2, pt[k.Key.Item2], k.Value.n, k.Value.sau, k.Value.p.X, k.Value.p.Y, k.Value.p.Z)).ToList();
         File.WriteAllLines(Path.Combine(work, "va-cham.tsv"), new[] { "loai\tid_a\tpartition_a\tid_b\tpartition_b\tso_cho\tsau_mm\tdiem_mm" }.Concat(dong));
         o.Add($"VA CHẠM: {cap.Count(c => c.Value.loai == "PHẢI SỬA")} cặp PHẢI SỬA, {cap.Count(c => c.Value.loai == "chạm nhẹ")} chạm nhẹ, {cap.Count(c => c.Value.loai == "nối chồng?")} nối chồng? (va-cham.tsv)");
-        foreach (var l in dong.Take(12)) o.Add("  " + l);
+        // gộp theo cặp nhóm: một lỗi lớp thép sinh hàng nghìn cặp giống nhau, đọc theo nhóm mới biết sửa gì
+        foreach (var g in cap.Where(c => c.Value.loai == "PHẢI SỬA")
+            .GroupBy(c => string.CompareOrdinal(pt[c.Key.Item1], pt[c.Key.Item2]) <= 0 ? (pt[c.Key.Item1], pt[c.Key.Item2]) : (pt[c.Key.Item2], pt[c.Key.Item1]))
+            .OrderByDescending(g => g.Count()).Take(15))
+        {
+            var x = g.OrderByDescending(c => c.Value.sau).First();
+            o.Add(string.Format(IC, "  {0} × {1}: {2} cặp, sâu nhất {3:F1} mm (ví dụ id {4}, {5})", g.Key.Item1, g.Key.Item2, g.Count(), x.Value.sau, x.Key.Item1, x.Key.Item2));
+        }
         File.WriteAllLines(Path.Combine(work, "khe-ho.tsv"), new[] { "id_a\tpartition_a\tid_b\tpartition_b\tkhe_mm\tdiem_mm" }.Concat(kheNho.OrderBy(k => k.Value.kh)
             .Select(k => string.Format(IC, "{0}\t{1}\t{2}\t{3}\t{4:F0}\t{5:F0},{6:F0},{7:F0}", k.Key.Item1, pt[k.Key.Item1], k.Key.Item2, pt[k.Key.Item2], k.Value.kh, k.Value.p.X, k.Value.p.Y, k.Value.p.Z))));
         if (khe > 0) o.Add($"KHE HỞ NHỎ: {kheNho.Count} cặp thanh song song khác nhóm có khe thông thủy < {khe:0} mm — xem (khe-ho.tsv)");

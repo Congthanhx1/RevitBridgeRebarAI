@@ -20,7 +20,7 @@ Rồi chạy `python plugins/cau-revit/tools/cai_addin.py` một lần lúc Revi
 Tải `KIEN-THUC-CHO-WEB.md` lên Project (ChatGPT) hoặc Gem (Gemini). Bản web **không điều khiển được Revit/AutoCAD**; chỉ hỏi đáp, đọc hồ sơ và soạn code.
 
 ## Lưu ý
-- Lần đầu hãy thử trên **bản sao** file Revit. Công cụ in PDF, kiểm thép, chọn phần tử và chế độ `--thu` bản này chưa được chạy thử trọn vẹn trong Revit.
+- Lần đầu hãy thử trên **bản sao** file Revit. In PDF, kiểm thép, kiểm tờ, chọn phần tử và `--thu` đã chạy được trên một mô hình cầu thật (Revit 2027, một máy); chưa thử trên máy khác hay khung tên khác.
 - Sửa DWG cần tự cài thêm một MCP server AutoCAD có lệnh chạy LISP.
 - Cỡ chữ, màu, bố cục riêng của từng người: sửa mục 0 trong `du-an/ten-cau.md`.
 - Gỡ: `python cai_dat.py --go`.

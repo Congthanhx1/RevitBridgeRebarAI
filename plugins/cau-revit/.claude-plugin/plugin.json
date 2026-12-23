@@ -1,6 +1,6 @@
 {
   "name": "cau-revit",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Thiết kế cầu BTCT trên Revit 2027: đọc PDF thép (chữ dạng nét), dựng/sửa cốt thép bằng Revit API chạy qua add-in bootstrap, trình bày tờ A1/A3 (mặt cắt, dim, tag, màu), thư viện C# dùng chung và công cụ kiểm tờ chỉ đọc; sửa DWG qua MCP AutoCAD (chữ theo tỷ lệ, dim, lô LISP); kiểm thép (va chạm, lớp bảo vệ, kg); in PDF A1 đúng khung.",
   "author": {
     "name": "Congthanhx1"

@@ -5,7 +5,7 @@
 
 - Bước 4 của quy trình (sau khi dựng/sửa thép, trước khi xuất). Không mở Transaction; báo cáo ghi IsModified trước/sau.
 - Phạm vi: --tien-to (Partition bắt đầu bằng, vd "T2-") và/hoặc --host (id cấu kiện). Cả mô hình thì chậm — nên thu hẹp.
-- Va chạm: khoảng cách tim hai đoạn thanh < (d1+d2)/2 − dung sai. PHẢI SỬA khi đâm sâu > 1/4 đường kính nhỏ;
+- Va chạm: khoảng cách tim hai đoạn thanh < (d1+d2)/2 − dung sai. PHẢI SỬA khi đâm sâu > 1/4 đường kính nhỏ và > 3 mm;
   "chạm nhẹ" (dịch tránh vài mm) và "nối chồng?" (song song cùng Partition) chỉ để xem.
 - Khe hở nhỏ (xem): thanh song song khác nhóm, khe thông thủy < --khe-min mm (0 = bỏ). Cảnh báo Revit dính tới thép: đếm theo loại.
 - Ra ngoài host: phần ra không khí > 10 mm = PHẢI SỬA; phần nằm trong khối bê tông khác = thép chờ (xem).
