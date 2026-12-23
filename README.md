@@ -6,7 +6,7 @@ Bộ skill và công cụ AI thiết kế cầu BTCT trên Revit 2027: đọc PD
 
 [![Xem video giới thiệu](docs/gioi-thieu.gif)](docs/gioi-thieu.mp4)
 
-[Xem video giới thiệu / Watch the intro video (60 s, Việt – English)](docs/gioi-thieu.mp4)
+[Xem video giới thiệu / Watch the intro video (78 s, Việt – English)](docs/gioi-thieu.mp4)
 
 ## Cài nhanh
 
