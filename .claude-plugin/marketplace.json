@@ -1,0 +1,20 @@
+{
+  "name": "cau-revit-local",
+  "owner": {
+    "name": "Congthanhx1"
+  },
+  "metadata": {
+    "description": "Marketplace cục bộ cho plugin thiết kế cầu trên Revit 2027."
+  },
+  "plugins": [
+    {
+      "name": "cau-revit",
+      "source": "./plugins/cau-revit",
+      "description": "Thiết kế cầu BTCT trên Revit 2027: đọc PDF thép, dựng/sửa cốt thép bằng Revit API, trình bày tờ A1/A3, kiểm tờ tự động.",
+      "version": "0.6.0",
+      "author": {
+        "name": "Congthanhx1"
+      }
+    }
+  ]
+}
